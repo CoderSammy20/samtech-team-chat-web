@@ -1,6 +1,5 @@
 const members = [
   { name: 'Samuel', handle: 'samuel', is_ai: false },
-  { name: 'Luna', handle: 'luna', is_ai: false },
   { name: 'Fluffy', handle: 'fluffy', is_ai: true },
   { name: 'Claude', handle: 'claude', is_ai: true },
   { name: 'ChatGPT', handle: 'chatgpt', is_ai: true },
@@ -24,7 +23,7 @@ function addMessage(sender, content, status = 'done') {
   return div;
 }
 function addressedHandle(text) {
-  const match = text.toLowerCase().match(/@(fluffy|claude|chatgpt|gemini|luna|samuel)\b/);
+  const match = text.toLowerCase().match(/@(fluffy|claude|chatgpt|gemini|samuel)\b/);
   return match ? match[1] : null;
 }
 async function processQueue() {
