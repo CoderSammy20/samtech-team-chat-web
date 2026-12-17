@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SamTech Team-Chat</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main class="app">
+  <aside>
+    <h1>SamTech Team-Chat</h1>
+    <p class="motto">Erst das Fundament, dann der Sturm.</p>
+    <ul id="members"></ul>
+    <p class="hint">Mit @fluffy, @claude, @chatgpt oder @gemini sprichst du gezielt eine KI an.</p>
+  </aside>
+  <section class="chat">
+    <form id="login">
+      <input id="email" type="email" autocomplete="email" placeholder="E-Mail">
+      <input id="password" type="password" autocomplete="current-password" placeholder="Passwort">
+      <button type="submit">Einloggen</button>
+    </form>
+    <div id="messages" aria-live="polite"></div>
+    <form id="composer">
+      <input id="input" autocomplete="off" placeholder="Nachricht schreiben, zum Beispiel @claude Datenbank steht">
+      <button type="submit">Senden</button>
+    </form>
+  </section>
+</main>
+<script src="app.js"></script>
+</body>
+</html>
