@@ -5,8 +5,6 @@ const members = [
   { name: 'ChatGPT', handle: 'chatgpt', is_ai: true },
   { name: 'Gemini', handle: 'gemini', is_ai: true }
 ];
-const queue = [];
-let running = false;
 const messagesEl = document.querySelector('#messages');
 const membersEl = document.querySelector('#members');
 membersEl.innerHTML = members.map(m => `<li><b>${m.name}</b> @${m.handle}${m.is_ai ? ' · KI' : ''}</li>`).join('');
@@ -25,21 +23,6 @@ function addMessage(sender, content, status = 'done') {
 function addressedHandle(text) {
   const match = text.toLowerCase().match(/@(fluffy|claude|chatgpt|gemini|samuel)\b/);
   return match ? match[1] : null;
-}
-async function processQueue() {
-  if (running) return;
-  running = true;
-  while (queue.length) {
-    const job = queue.shift();
-    job.el.querySelector('small').textContent = 'running';
-    await new Promise(r => setTimeout(r, 500));
-    job.el.querySelector('small').textContent = 'done';
-    if (job.handle) {
-      const member = members.find(m => m.handle === job.handle);
-      addMessage(member.name, 'Nachricht erhalten. Die echte API-Anbindung kommt im Backend, API-Keys bleiben geschützt dort.');
-    }
-  }
-  running = false;
 }
 const API_URL = 'https://ykxdvxquuxxapinxgstn.supabase.co/functions/v1/team-chat';
 const PUBLIC_KEY = 'sb_publishable_OREj9xC2eljV0ZZmys7ydg_BATwezHz';
@@ -67,6 +50,7 @@ async function loadMessages() {
   try {
     const response = await fetch(API_URL, { headers: apiHeaders() });
     const rows = await response.json();
+    messagesEl.innerHTML = '';
     if (!rows.length) addMessage('Fluffy', 'Fundament steht: users, rooms, messages. Erst das Fundament, dann der Sturm.');
     rows.forEach(row => addMessage(row.sender?.name || 'Unbekannt', row.content, row.status));
   } catch {
@@ -85,6 +69,5 @@ document.querySelector('#composer').addEventListener('submit', event => {
     .then(r => r.json())
     .then(row => { el.querySelector('small').textContent = row.status || 'done'; })
     .catch(() => { el.querySelector('small').textContent = 'error'; });
-  queue.push({ text, handle: addressedHandle(text), el });
-  processQueue();
+  setTimeout(loadMessages, 2500);
 });
