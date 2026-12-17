@@ -58,6 +58,7 @@ async function loadMessages() {
   }
 }
 loadMessages();
+setInterval(() => { if (accessToken) loadMessages(); }, 3000);
 document.querySelector('#composer').addEventListener('submit', event => {
   event.preventDefault();
   const input = document.querySelector('#input');
